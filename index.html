@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Stroke Rehabilitation Readiness &amp; Handover</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/check.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#006c65" />
+            <path
+              d="M6 19h7l3-9 5 16 3-7h6"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Stroke Handover
+        </div>
+        <div class="badge">Synthetic data</div>
+        <a id="switch" hidden>Change patient ↗</a>
+      </div>
+    </header>
+    <div id="status" role="status" aria-atomic="true"></div>
+    <main class="wrap" id="app">Opening handover…</main>
+    <footer class="wrap">
+      Read-only SMART on FHIR R4 · Synthetic records only. This summary does not
+      determine rehabilitation readiness.
+    </footer>
+  </body>
+</html>
+

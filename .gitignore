@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+*.zip
+*.log
+*.har
+.vercel/
+phase1/
+PHASE1.md
+HL7_Break_the_Code_Fall_2026_Credential_Requirements.md
+Stroke_Rehabilitation_Handover_Blueprint.md
+OBS_Demonstration.md
+RELEASE_NOTES_LOCAL.md

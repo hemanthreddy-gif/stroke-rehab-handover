@@ -1,0 +1,601 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    100%/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #142f42;
+  background: #f3f7f8;
+  --teal: #006c65;
+  --muted: #506779;
+  --border: #d6e2e5;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-width: 0;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.bar,
+.brand,
+.patient,
+.label,
+h3,
+.primary,
+#review,
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  min-height: 72px;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.brand {
+  font-weight: 720;
+  letter-spacing: -0.6px;
+  font-size: 1.25rem;
+  margin-right: auto;
+}
+.badge {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 650;
+  background: #dcf5ee;
+  color: #096058;
+  border-radius: 30px;
+  padding: 6px 13px;
+}
+.badge:before {
+  content: "";
+  display: inline-block;
+  background: #128577;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 7px 1px 0;
+}
+a,
+button {
+  font: inherit;
+  color: var(--teal);
+  font-weight: 650;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  background: white;
+  border: 1px solid #a6c9c9;
+  padding: 7px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+button:hover {
+  background: #def4ee;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #994e00;
+  outline-offset: 4px;
+}
+#app {
+  padding: 32px 0 0;
+  overflow-wrap: anywhere;
+}
+.eyebrow,
+small,
+footer {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.eyebrow {
+  color: var(--teal);
+  font-size: 0.73rem;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+h1,
+h2,
+h3,
+.number {
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 680;
+}
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2.05rem);
+}
+h2 {
+  font-size: 1.3rem;
+}
+h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.card,
+.intro,
+.score {
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 6px #12374604;
+  border-radius: 18px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin: 3vh auto 0;
+}
+.hero,
+.score {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(125deg, #073945, #006c65);
+}
+.hero {
+  padding: clamp(26px, 4vw, 54px);
+  min-height: 560px;
+}
+.hero .eyebrow {
+  color: #b7f6e9;
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 3.35vw, 2.85rem);
+  line-height: 1.14;
+}
+.hero p {
+  color: #def3f2;
+  margin-top: 20px;
+  font-size: 1.09rem;
+  max-width: 38ch;
+}
+.brain {
+  position: absolute;
+  z-index: -1;
+  color: #77d4c4;
+  width: 58%;
+  right: -3%;
+  bottom: -9%;
+  opacity: 0.75;
+}
+.guide {
+  padding: clamp(24px, 4vw, 48px);
+  align-self: center;
+}
+.guide h2 {
+  font-size: 1.65rem;
+}
+ol {
+  list-style: none;
+  counter-reset: steps;
+  padding: 0;
+  margin: 26px 0;
+}
+li {
+  position: relative;
+  padding-left: 40px;
+  margin: 21px 0;
+  color: #364f60;
+}
+li:before {
+  counter-increment: steps;
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #e2f4f1;
+  color: #00665e;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+.copy {
+  background: #f4f8f9;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+code {
+  font-size: 0.84rem;
+}
+.copy code {
+  flex: 1;
+  min-width: 9ch;
+}
+.primary {
+  background: var(--teal);
+  color: white;
+  border-radius: 10px;
+  justify-content: center;
+  padding: 14px;
+  font-size: 1rem;
+}
+.primary:hover {
+  background: #005752;
+  text-decoration: none;
+}
+svg:not(.brain):not([width]) {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.patient {
+  margin: 21px 0 18px;
+  padding: 19px 24px;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+.patient h2 {
+  margin-right: 14px;
+}
+.patient small {
+  display: block;
+  font-weight: 450;
+}
+.avatar {
+  color: #00675f;
+  background: #e0f4f0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-right: -15px;
+}
+#review {
+  margin-left: auto;
+}
+.clinical,
+.pair,
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.clinical {
+  grid-template-columns: 0.94fr 1.6fr;
+}
+.score {
+  border: 0;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.score .brain {
+  right: -8%;
+  top: 1%;
+  width: 56%;
+  opacity: 0.48;
+}
+.score .number {
+  font-size: 4.1rem;
+  margin: 8px 0 2px;
+}
+.score small,
+.score p {
+  color: #d3f1ee;
+}
+.score p {
+  padding-top: 15px;
+  margin-top: auto;
+  border-top: 1px solid #ffffff40;
+  font-size: 0.93rem;
+  max-width: 38ch;
+}
+.score small {
+  margin-bottom: 22px;
+  background: #074348;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.vitals {
+  padding: 23px 26px;
+}
+.grid {
+  gap: 0;
+  margin-top: 15px;
+}
+.grid .metric {
+  padding: 10px 0;
+}
+.grid .metric:nth-child(even) {
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+.grid .metric:nth-child(odd) {
+  padding-right: 12px;
+}
+.grid .metric:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.grid .metric:nth-child(n + 3) {
+  padding-top: 16px;
+  padding-bottom: 0;
+}
+.label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  gap: 8px;
+}
+.score .label {
+  font-size: 1.22rem;
+}
+.label svg,
+h3 svg {
+  color: var(--teal);
+}
+.score svg:not(.brain) {
+  color: #b7f6e9;
+}
+.bp svg {
+  color: #bc4a59;
+}
+.oxygen svg {
+  color: #2372aa;
+}
+.respiration svg {
+  color: #7650a6;
+}
+.number {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+.number span {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.sectionTitle {
+  margin: 26px 0 14px;
+}
+.rehab,
+details {
+  padding: 21px 24px;
+}
+.rehab p {
+  margin-top: 11px;
+}
+.empty {
+  color: #884e08;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+.missing {
+  padding: 12px 0;
+  font-weight: 600;
+}
+.notice {
+  padding: 15px;
+  background: #fff5de;
+  color: #784209;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+details {
+  margin-top: 18px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+}
+.body {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.body p,
+.body h3 {
+  margin: 15px 0;
+}
+.row {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1.2fr 1fr 1.35fr 0.8fr 1.5fr;
+}
+footer.wrap {
+  padding: 22px 0 32px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .intro,
+  .clinical,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    min-height: auto;
+  }
+  .hero .brain {
+    width: 180px;
+    opacity: 0.09;
+  }
+  .score .brain {
+    max-width: 220px;
+    right: 0;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .bar {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.07rem;
+  }
+  .badge {
+    font-size: 0.74rem;
+    padding: 5px 9px;
+  }
+  #switch {
+    width: 100%;
+  }
+  #app {
+    padding-top: 20px;
+  }
+  .patient,
+  .vitals,
+  .score,
+  .rehab,
+  details,
+  .guide {
+    padding: 18px;
+  }
+  .patient {
+    gap: 14px;
+  }
+  .avatar {
+    margin-right: 0;
+  }
+  .patient h2 {
+    width: calc(100% - 60px);
+  }
+  #review {
+    margin-left: 0;
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .grid .metric:nth-child(n) {
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .grid .metric:last-child {
+    padding-bottom: 0;
+  }
+  .grid .metric {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    justify-content: space-between;
+  }
+  .grid small {
+    width: 100%;
+  }
+  .grid .number {
+    font-size: 1.4rem;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+.vitalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.vitalHead button {
+  font-size: 0.83rem;
+}
+.previous {
+  margin-top: 9px;
+  font-size: 0.84rem;
+  color: #344f5c;
+  background: #edf6f5;
+  border-radius: 8px;
+  padding: 9px;
+  width: 100%;
+}
+.score .number span {
+  color: white;
+}
+@media (max-width: 600px) {
+  .grid .metric:nth-child(n) {
+    display: block;
+  }
+  .grid .number {
+    font-size: 1.6rem;
+  }
+  .score .brain {
+    opacity: 0.13;
+  }
+  #switch {
+    width: auto;
+    margin-left: auto;
+  }
+}
+@media (max-width: 360px) {
+  .patient h2 {
+    font-size: 1.1rem;
+    flex: 1;
+  }
+  .brand {
+    width: 100%;
+  }
+}
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#sources {
+  scroll-margin-top: 1rem;
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero {
+    padding-bottom: 218px;
+  }
+  .hero .brain {
+    max-width: 264px;
+  }
+}
+.score .brain {
+  max-height: 70%;
+}
