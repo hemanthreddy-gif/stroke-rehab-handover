@@ -30,6 +30,28 @@ Casey’s record returned no matching mobility assessment and no CarePlan. These
 
 The [course starter](https://github.com/samoanGuy7/Smart-App) uses patient standalone sign-in and creates a shareable patient summary. This independently built clinician app uses provider EHR launch. It pairs current and previous readings by measurement, separates missing data from unavailable searches and lets the physiotherapist check source records without leaving the handover.
 
+### System architecture
+
+Vercel serves the static app. The browser runs the SMART client and requests records directly from the sandbox. Patient data does not pass through an application backend.
+
+```mermaid
+flowchart TD
+    Host["Vercel · Static hosting"] -->|"HTML, CSS and JavaScript"| App
+    Clinician["Receiving physiotherapist"] -->|"Selects a synthetic patient"| EHR
+    subgraph Browser["Clinician's browser"]
+        App["Handover app · TypeScript and fhirclient"]
+        App -->|"Verified patient and matching records"| View["Stroke score, vital signs and rehab follow-up"]
+    end
+    subgraph Sandbox["SMART Health IT sandbox"]
+        EHR["EHR simulator"]
+        Auth["SMART authorization server"]
+        API["FHIR R4 server"]
+    end
+    EHR -->|"Launches app with iss and launch"| App
+    App <-->|"Authorization and token exchange"| Auth
+    App <-->|"Discovery and authorized FHIR reads"| API
+```
+
 ## Requirement 2 — FHIR retrieval and use
 
 | Authorized request | How the app uses the response |
@@ -59,6 +81,42 @@ See the [public settings](src/fhir.ts#L1-L4) and [launch, callback and first rea
 | Complete | `FHIR.oauth2.ready()` uses saved state to resume the launch and exchanges the returned authorization code using the PKCE verifier. The SDK attaches the access token to subsequent FHIR requests. The app checks token presence, server and patient context before reading the patient. |
 
 The simulator returned all four requested scopes in the verified Casey session. The server can grant less. Record details displays the actual returned scope string when available. A denied search shows an access error. A 401 or SDK-reported expiry clears patient information and prompts a fresh launch.
+
+### SMART authorization sequence
+
+The browser starts authorization on `launch.html` and resumes it on `index.html`. The two clinical searches run in parallel only after the Patient response matches the SMART patient ID.
+
+```mermaid
+sequenceDiagram
+    participant EHR as EHR simulator
+    participant App as Browser app and SDK
+    participant Auth as SMART authorization server
+    participant API as FHIR R4 server
+
+    EHR->>App: Open launch.html with iss and launch
+    App->>App: Validate issuer and call FHIR.oauth2.authorize()
+    App->>API: GET .well-known/smart-configuration at iss
+    API-->>App: Authorization and token endpoints
+    App->>Auth: Redirect with client ID, scopes, launch, redirect URI, state and PKCE challenge
+    Auth-->>App: Redirect to index.html with code and state
+    App->>App: FHIR.oauth2.ready() resumes the saved session
+    App->>Auth: Exchange code with PKCE verifier
+    Auth-->>App: Access token, patient context and granted scopes
+    App->>API: Authorized GET Patient/{id}
+    API-->>App: Patient resource
+    alt Patient type and ID match
+        par Authorized Observation search
+            App->>API: GET Observation?patient={id}
+            API-->>App: Observation search Bundle
+        and Authorized CarePlan search
+            App->>API: GET CarePlan?patient={id}
+            API-->>App: CarePlan search Bundle
+        end
+        App->>App: Verify subjects and display the handover
+    else Identity cannot be verified
+        App->>App: Hide clinical data and request a fresh launch
+    end
+```
 
 ## Requirement 4 — Accuracy and limitations
 
